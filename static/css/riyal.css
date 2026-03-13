@@ -1,0 +1,8 @@
+@font-face {
+    font-family: 'SaudiRiyal';
+    src: url('../fonts/Saudi-Riyal.ttf');
+}
+
+.sar-symbol {
+    font-family: 'SaudiRiyal', sans-serif;
+}

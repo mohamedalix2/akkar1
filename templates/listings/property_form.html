@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block title %}{% if property %}تعديل عقار{% else %}إضافة عقار{% endif %}{% endblock %}
+
+{% block content %}
+<section class="h-screen py-4 hero-gradient">
+  <div class="h-full px-4">
+    <div class="glass-card rounded-2xl overflow-hidden h-full w-full">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-gold/20 to-gold/5 p-8 border-b border-gold/20">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 bg-gold rounded-xl flex items-center justify-center">
+            <svg class="w-7 h-7 text-obsidian" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold text-champagne">{% if property %}تعديل عقار{% else %}إضافة عقار جديد{% endif %}</h1>
+            <p class="text-pewter text-sm">املأ البيانات التالية لإضافة عقارك</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Existing Images -->
+      {% if property %}
+      <div class="p-6 border-b border-gold/10">
+        <h3 class="text-champagne font-bold mb-4 flex items-center gap-2">
+          <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          الصور الحالية
+        </h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {% for img in property.images.all %}
+          <div class="relative group aspect-square rounded-xl overflow-hidden">
+            <img src="{{ img.image.url }}" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-obsidian/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <a href="{% url 'listings:delete_property_image' img.pk %}" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-bold">حذف</a>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-span-full text-center py-8 text-pewter">لا توجد صور</div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Form -->
+      <form method="post" enctype="multipart/form-data" class="p-6 space-y-8 overflow-auto h-full">
+        {% csrf_token %}
+        
+        <!-- Image Upload -->
+        <div>
+          <label class="block text-champagne font-bold mb-3">صور العقار</label>
+          <div class="border-2 border-dashed border-gold/30 rounded-xl p-8 text-center hover:border-gold/50 transition-colors cursor-pointer" onclick="document.getElementById('images-input').click()">
+            <input type="file" name="images" multiple accept="image/*" id="images-input" class="hidden">
+            <svg class="w-12 h-12 text-gold/50 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <p class="text-pewter mb-2">انقر لرفع الصور أو اسحبها هنا</p>
+            <span class="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg text-sm font-bold">اختر صور</span>
+            <p class="text-pewter/60 text-xs mt-2">PNG, JPG حتى 10MB</p>
+          </div>
+        </div>
+
+        <!-- Basic Info -->
+        <div>
+          <h3 class="text-champagne font-bold mb-4 flex items-center gap-2">
+            <span class="w-8 h-8 bg-gold/10 rounded-lg flex items-center justify-center text-gold">1</span>
+            المعلومات الأساسية
+          </h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+              <label class="block text-pewter text-sm mb-2">{{ form.title.label }}</label>
+              {{ form.title }}
+              {% for error in form.title.errors %}
+              <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+              {% endfor %}
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-pewter text-sm mb-2">{{ form.description.label }}</label>
+              {{ form.description }}
+              {% for error in form.description.errors %}
+              <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Property Details -->
+        <div>
+          <h3 class="text-champagne font-bold mb-4 flex items-center gap-2">
+            <span class="w-8 h-8 bg-gold/10 rounded-lg flex items-center justify-center text-gold">2</span>
+            تفاصيل العقار
+          </h3>
+          <div class="grid md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-pewter text-sm mb-2">{{ form.price.label }}</label>
+              <div class="relative">
+                {{ form.price }}
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gold font-bold">ر.س</span>
+              </div>
+              {% for error in form.price.errors %}
+              <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+              {% endfor %}
+            </div>
+            <div>
+              <label class="block text-pewter text-sm mb-2">{{ form.area.label }}</label>
+              <div class="relative">
+                {{ form.area }}
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gold font-bold">م²</span>
+              </div>
+              {% for error in form.area.errors %}
+              <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+              {% endfor %}
+            </div>
+            <div>
+              <label class="block text-pewter text-sm mb-2">{{ form.property_type.label }}</label>
+              {{ form.property_type }}
+              {% for error in form.property_type.errors %}
+              <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+              {% endfor %}
+            </div>
+            <div>
+              <label class="block text-pewter text-sm mb-2">{{ form.bedrooms.label }}</label>
+              {{ form.bedrooms }}
+              {% for error in form.bedrooms.errors %}
+              <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+              {% endfor %}
+            </div>
+            <div>
+              <label class="block text-pewter text-sm mb-2">{{ form.bathrooms.label }}</label>
+              {{ form.bathrooms }}
+              {% for error in form.bathrooms.errors %}
+              <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+              {% endfor %}
+            </div>
+            <div>
+              <label class="block text-pewter text-sm mb-2">{{ form.city.label }}</label>
+              {{ form.city }}
+              {% for error in form.city.errors %}
+              <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+              {% endfor %}
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-pewter text-sm mb-2">{{ form.address.label }}</label>
+              {{ form.address }}
+              {% for error in form.address.errors %}
+              <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div>
+          <h3 class="text-champagne font-bold mb-4 flex items-center gap-2">
+            <span class="w-8 h-8 bg-gold/10 rounded-lg flex items-center justify-center text-gold">3</span>
+            الإعدادات
+          </h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="flex items-center justify-between p-4 rounded-xl bg-midnight/30 border border-gold/20 cursor-pointer hover:border-gold/40 transition-colors">
+              <div>
+                <span class="text-champagne font-bold block">{{ form.is_for_rent.label }}</span>
+                <span class="text-pewter text-sm">جعل العقار متاحاً للإيجار</span>
+              </div>
+              <input type="checkbox" name="is_for_rent" {% if form.is_for_rent.value %}checked{% endif %} class="w-6 h-6 accent-gold">
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl bg-midnight/30 border border-gold/20 cursor-pointer hover:border-gold/40 transition-colors">
+              <div>
+                <span class="text-champagne font-bold block">{{ form.is_published.label }}</span>
+                <span class="text-pewter text-sm">نشر العقار على الموقع</span>
+              </div>
+              <input type="checkbox" name="is_published" {% if form.is_published.value %}checked{% endif %} class="w-6 h-6 accent-gold">
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="flex justify-end gap-4 pt-4">
+          <a href="{% url 'listings:agent_dashboard' %}" class="px-6 py-3 border border-gold/30 text-champagne rounded-xl hover:bg-gold/10 transition-colors font-bold">
+            إلغاء
+          </a>
+          <button type="submit" class="btn-gold px-8 py-3 text-obsidian font-bold rounded-xl flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            حفظ العقار
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+input[type="text"],
+input[type="number"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  background: rgba(30, 61, 89, 0.3);
+  border: 1px solid rgba(201, 162, 39, 0.2);
+  color: #F2F0E4;
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #C9A227;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.1);
+  outline: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #6B7280;
+}
+select option {
+  background: #1E3D59;
+  color: #F2F0E4;
+}
+input[type="number"] {
+  padding-left: 50px;
+}
+</style>
+{% endblock %}

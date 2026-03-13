@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load riyal_tags %}
+
+{% block title %}لوحة تحكم الوكيل{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-10 hero-gradient">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold text-champagne mb-2">مرحباً، {{ agent.name }}</h1>
+        <p class="text-pewter">إدارة عقاراتك الخاصة</p>
+      </div>
+      <a href="{% url 'listings:property_create' %}" class="btn-gold px-6 py-3 text-obsidian font-bold flex items-center gap-2">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        إضافة عقار جديد
+      </a>
+      <a href="{% url 'listings:agent_logout' %}" class="bg-red-500/10 border border-red-500/50 text-red-400 hover:bg-red-500/20 px-4 py-3 font-bold flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        تسجيل الخروج
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Properties Section -->
+<section class="py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    {% if properties %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for prop in properties %}
+      <div class="glass-card overflow-hidden">
+        <div class="relative h-48 overflow-hidden">
+          {% with prop.images.first as img %}
+          {% if img %}
+          <img src="{{ img.image.url }}" alt="{{ prop.title }}" class="w-full h-full object-cover">
+          {% else %}
+          <div class="w-full h-full bg-midnight/50 flex items-center justify-center">
+            <svg class="w-16 h-16 text-gold/20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L2 12h3v9h14v-9h3L12 3z"/></svg>
+          </div>
+          {% endif %}
+          {% endwith %}
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 to-transparent"></div>
+          
+          {% if prop.is_published %}
+          <div class="absolute top-4 right-4 bg-green-500/80 px-3 py-1 text-xs text-white">منشور</div>
+          {% else %}
+          <div class="absolute top-4 right-4 bg-pewter/80 px-3 py-1 text-xs text-white">مسودة</div>
+          {% endif %}
+          
+          <div class="absolute bottom-4 left-4">
+            <span class="text-gold font-bold text-xl">{{ prop.price|riyal|safe }}</span>
+          </div>
+        </div>
+        
+        <div class="p-5">
+          <h3 class="text-lg font-bold text-champagne mb-2 truncate">{{ prop.title }}</h3>
+          <div class="flex items-center gap-2 text-pewter text-sm mb-4">
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+            {{ prop.city }}
+          </div>
+          
+          <div class="flex items-center justify-between pt-4 border-t border-gold/10">
+            <div class="flex items-center gap-3 text-pewter text-sm">
+              <span class="flex items-center gap-1" title="غرف النوم">
+                <svg class="w-4 h-4 text-gold/70" fill="currentColor" viewBox="0 0 24 24"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>
+                {{ prop.bedrooms }}
+              </span>
+              <span class="flex items-center gap-1" title="الحمامات">
+                <svg class="w-4 h-4 text-gold/70" fill="currentColor" viewBox="0 0 24 24"><path d="M9 9c0-1.1.9-2 2-2s2 .9 2 2c0 1.1-.9 2-2 2s-2-.9-2-2zm4 7.5V20h-2v-3.5c0-.28-.22-.5-.5-.5H15v-2h2V9H7V7h2V5H5v2h2v2H5c-.28 0-.5.22-.5.5v3.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5z"/></svg>
+                {{ prop.bathrooms }}
+              </span>
+              <span class="flex items-center gap-1" title="المساحة">
+                <svg class="w-4 h-4 text-gold/70" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/></svg>
+                {{ prop.area }} م²
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="{% url 'listings:property_update' prop.pk %}" class="text-gold hover:text-gold-light text-sm">تعديل</a>
+              <span class="text-gold/30">|</span>
+              <a href="{% url 'listings:property_delete' prop.pk %}" class="text-red-400 hover:text-red-300 text-sm">حذف</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    
+    {% else %}
+    <!-- Empty State -->
+    <div class="glass-card p-16 text-center">
+      <div class="w-24 h-24 mx-auto mb-6 bg-gold/10 flex items-center justify-center">
+        <svg class="w-12 h-12 text-gold/40" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 3L2 12h3v9h14v-9h3L12 3z"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-bold text-champagne mb-2">لا توجد عقارات</h3>
+      <p class="text-pewter mb-6">لم تقم بإضافة أي عقارات حتى الآن</p>
+      <a href="{% url 'listings:property_create' %}" class="btn-gold px-6 py-3 text-obsidian font-bold inline-flex items-center gap-2">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        أضف عقارك الأول
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

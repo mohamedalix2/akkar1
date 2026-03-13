@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% load riyal_tags %}
+
+{% block title %}ابحث عن عقارك المثالي{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center hero-gradient">
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-midnight/30 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+    <div class="text-center max-w-4xl mx-auto">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-3 px-5 py-2.5 border border-gold/20 bg-obsidian/50 backdrop-blur-sm mb-10">
+        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+        <span class="text-gold-light text-sm font-medium">أفضل المنصات العقارية في المنطقة</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-8 leading-snug">
+        <span class="text-champagne">ابحث عن عقارك</span>
+        <br>
+        <span class="gold-gradient-text">في مكان واحد</span>
+      </h1>
+      
+      <!-- Description -->
+      <p class="text-pewter text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+        نوفر لك مجموعة متنوعة من العقارات الفاخرة في أفضل المواقع. اكتشف منزلك المثالي اليوم مع خدمة متميزة وأسعار تنافسية
+      </p>
+
+      <!-- Search Box -->
+      <form method="get" action="{% url 'listings:property_list' %}" class="glass-card p-4 sm:p-6 max-w-4xl mx-auto mb-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="lg:col-span-2">
+            <input type="text" name="q" placeholder="ابحث بالاسم أو الموقع أو بالكلمات المفتاحية..." 
+                   class="search-input w-full px-5 py-4 text-right text-base">
+          </div>
+          
+          <select name="city" class="search-input px-5 py-4 text-base">
+            <option value="">المدينة</option>
+            {% for city in form.city.field.queryset|default:"" %}
+            <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+          </select>
+          
+          <select name="property_type" class="search-input px-5 py-4 text-base">
+            <option value="">نوع العقار</option>
+            <option value="apartment">شقة</option>
+            <option value="villa">فيلا</option>
+            <option value="house">منزل</option>
+            <option value="land">أرض</option>
+            <option value="commercial">تجاري</option>
+          </select>
+          
+          <button type="submit" class="btn-gold px-6 py-4 font-bold flex items-center justify-center gap-2 text-base">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            بحث
+          </button>
+        </div>
+      </form>
+
+      <!-- Stats -->
+      <div class="flex flex-wrap items-center justify-center gap-10 sm:gap-16">
+        <div class="text-center">
+          <div class="stat-number text-4xl sm:text-5xl font-bold">۱۵۰+</div>
+          <div class="text-pewter text-sm mt-2 font-medium">عقار متاح</div>
+        </div>
+        <div class="w-px h-12 bg-gold/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="stat-number text-4xl sm:text-5xl font-bold">۵۰+</div>
+          <div class="text-pewter text-sm mt-2 font-medium">عميل سعيد</div>
+        </div>
+        <div class="w-px h-12 bg-gold/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="stat-number text-4xl sm:text-5xl font-bold">۱۰+</div>
+          <div class="text-pewter text-sm mt-2 font-medium">سنوات خبرة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-float">
+    <div class="flex flex-col items-center gap-2">
+      <span class="text-pewter text-xs">تصفح المزيد</span>
+      <div class="w-8 h-14 rounded-sm border-2 border-gold/30 flex items-start justify-center p-2">
+        <div class="w-1.5 h-3 bg-gold rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Properties Section -->
+<section class="py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 border border-gold/20 bg-gold/5 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        <span class="text-gold text-xs font-medium uppercase tracking-wider">العقارات المتاحة</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-champagne mb-5">
+        أحدث <span class="gold-gradient-text">العقارات المضافة</span>
+      </h2>
+      <p class="text-pewter text-lg max-w-xl mx-auto">استكشفمجموعتنا المختارة من أفضل العقارات في المواقع المتميزة</p>
+    </div>
+
+    <!-- Properties Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for prop in properties %}
+      <a href="{{ prop.get_absolute_url }}" class="property-card block group">
+        <!-- Image -->
+        <div class="relative h-64 overflow-hidden">
+          {% with image=prop.images.first %}
+          {% if image %}
+          <img src="{{ image.image.url }}" alt="{{ prop.title }}" 
+               class="property-image w-full h-full object-cover">
+          {% else %}
+          <div class="w-full h-full bg-midnight/50 flex items-center justify-center">
+            <svg class="w-20 h-20 text-gold/15" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 3L2 12h3v9h14v-9h3L12 3z"/>
+            </svg>
+          </div>
+          {% endif %}
+          {% endwith %}
+          
+          <!-- Overlay -->
+          <div class="image-overlay absolute inset-0"></div>
+          
+          <!-- Type Badge -->
+          {% if prop.property_type %}
+          <div class="absolute top-5 right-5 badge-type px-4 py-1.5 text-xs font-bold uppercase tracking-wider">
+            {{ prop.get_property_type_display }}
+          </div>
+          {% endif %}
+
+          <!-- Price Badge -->
+          <div class="absolute top-5 left-5 bg-obsidian/80 backdrop-blur-sm px-4 py-1.5">
+            <span class="text-gold font-bold text-sm">{{ prop.price|riyal|safe }}</span>
+          </div>
+
+          <!-- View Button -->
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-obsidian/60 backdrop-blur-sm">
+            <div class="btn-gold px-8 py-3 font-bold text-sm">
+              عرض التفاصيل
+            </div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-champagne group-hover:text-gold transition-colors mb-3 truncate">
+            {{ prop.title }}
+          </h3>
+          
+          <div class="flex items-center gap-2 text-pewter text-sm mb-5">
+            <svg class="w-4 h-4 text-gold shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            <span class="truncate">{{ prop.city }}</span>
+          </div>
+          
+          <div class="flex items-center justify-between pt-5 border-t border-gold/10">
+            <div class="flex items-center gap-4 text-pewter text-sm">
+              <span class="flex items-center gap-1.5" title="غرف النوم">
+                <svg class="w-4 h-4 text-gold/70" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/>
+                </svg>
+                <span class="font-medium">{{ prop.bedrooms }}</span>
+              </span>
+              <span class="flex items-center gap-1.5" title="الحمامات">
+                <svg class="w-4 h-4 text-gold/70" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M9 9c0-1.1.9-2 2-2s2 .9 2 2c0 1.1-.9 2-2 2s-2-.9-2-2zm4 7.5V20h-2v-3.5c0-.28-.22-.5-.5-.5H15v-2h2V9H7V7h2V5H5v2h2v2H5c-.28 0-.5.22-.5.5v3.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5z"/>
+                </svg>
+                <span class="font-medium">{{ prop.bathrooms }}</span>
+              </span>
+              <span class="flex items-center gap-1.5" title="المساحة">
+                <svg class="w-4 h-4 text-gold/70" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/>
+                </svg>
+                <span class="font-medium">{{ prop.area }} م²</span>
+              </span>
+            </div>
+            <div class="text-gold font-bold text-lg">
+              {{ prop.price|riyal|safe }}
+            </div>
+          </div>
+        </div>
+      </a>
+      {% empty %}
+      <div class="col-span-full text-center py-20">
+        <div class="w-24 h-24 mx-auto mb-6 bg-gold/10 flex items-center justify-center">
+          <svg class="w-12 h-12 text-gold/40" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3L2 12h3v9h14v-9h3L12 3z"/>
+          </svg>
+        </div>
+        <p class="text-champagne text-xl font-bold mb-2">لا توجد عقارات متاحة حالياً</p>
+        <p class="text-pewter">تفقد لاحقاً للعروض الجديدة</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if properties %}
+    <div class="text-center mt-16">
+      <a href="{% url 'listings:property_list' %}" class="btn-outline-gold px-10 py-4 font-bold inline-flex items-center gap-3 text-base">
+        عرض كل العقارات
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-28 bg-charcoal/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 border border-gold/20 bg-gold/5 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        <span class="text-gold text-xs font-medium uppercase tracking-wider">مميزاتنا</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-champagne mb-5">
+        لماذا <span class="gold-gradient-text">اختارنا</span>
+      </h2>
+      <p class="text-pewter text-lg max-w-xl mx-auto">نقدم لك أفضل الخدمات لضمان رضاك التام</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <!-- Feature 1 -->
+      <div class="gold-border-glow p-10 text-center">
+        <div class="feature-icon w-20 h-20 flex items-center justify-center mx-auto mb-6">
+          <svg class="w-10 h-10 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-champagne mb-3">جودة مضمونة</h3>
+        <p class="text-pewter leading-relaxed">كل عقار مُختار بعناية فائقة لضمان أعلى معايير الجودة والتقييم</p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="gold-border-glow p-10 text-center">
+        <div class="feature-icon w-20 h-20 flex items-center justify-center mx-auto mb-6">
+          <svg class="w-10 h-10 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-champagne mb-3">راحة تامة</h3>
+        <p class="text-pewter leading-relaxed">خدمة متكاملة من البحث حتى الاستلام لحياة بدون قلق أو عناء</p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="gold-border-glow p-10 text-center">
+        <div class="feature-icon w-20 h-20 flex items-center justify-center mx-auto mb-6">
+          <svg class="w-10 h-10 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-champagne mb-3">أسعار منافسة</h3>
+        <p class="text-pewter leading-relaxed">أفضل القيمة في السوق مع خيارات متعددة تناسب كل الميزانيات</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-28 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-r from-midnight/30 to-charcoal/50"></div>
+  <div class="absolute top-0 right-1/4 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-midnight/40 rounded-full blur-3xl"></div>
+  
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-champagne mb-6">
+      هل لديك عقار للبيع؟
+    </h2>
+    <p class="text-pewter text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+      انضم إلى منصتنا وReach عملاء محتملين بسهولة. نوفر لك الأدوات اللازمة لعرض عقارك أمام آلاف المشترين المحتملين
+    </p>
+    {% if user.is_authenticated and user.agent_profile %}
+    <a href="{% url 'listings:property_create' %}" class="btn-gold px-10 py-4 font-bold inline-flex items-center gap-3 text-lg">
+      أضف عقارك الآن
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      </svg>
+    </a>
+    {% else %}
+    <a href="{% url 'listings:agent_login' %}" class="btn-gold px-10 py-4 font-bold inline-flex items-center gap-3 text-lg">
+      أضف عقارك الآن
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      </svg>
+    </a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

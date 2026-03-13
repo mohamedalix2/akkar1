@@ -1,0 +1,74 @@
+{% extends "listings/admin_base.html" %}
+
+{% block page_title %}إدارة الوكلاء{% endblock %}
+
+{% block dashboard_content %}
+<!-- Filters -->
+<div class="glass-card p-4 mb-6 no-print">
+  <form method="get" class="flex flex-wrap gap-3 items-end">
+    <div class="flex-1 min-w-[200px]">
+      <input type="text" name="q" value="{{ request.GET.q|default:'' }}" 
+             placeholder="البحث بالاسم..." class="search-input w-full px-4 py-2 text-sm">
+    </div>
+    <button type="submit" class="btn-gold px-4 py-2 text-sm">بحث</button>
+    <a href="{% url 'listings:admin_agents' %}" class="text-gold text-sm hover:underline px-2">مسح</a>
+  </form>
+</div>
+
+<!-- Agents Table -->
+<div class="glass-card overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-gold/10">
+        <tr>
+          <th class="text-right text-gold-light px-4 py-3">الاسم</th>
+          <th class="text-right text-gold-light px-4 py-3">الهاتف</th>
+          <th class="text-right text-gold-light px-4 py-3">التقييم</th>
+          <th class="text-right text-gold-light px-4 py-3">عدد العقارات</th>
+          <th class="text-right text-gold-light px-4 py-3">تاريخ التسجيل</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for agent in page_obj %}
+        <tr class="border-b border-gold/10 hover:bg-gold/5">
+          <td class="px-4 py-3 text-champagne font-medium">{{ agent.name }}</td>
+          <td class="px-4 py-3 text-pewter">{{ agent.phone }}</td>
+          <td class="px-4 py-3">
+            <div class="flex items-center gap-1">
+              <span class="text-gold">{{ agent.rating }}</span>
+              <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+          </td>
+          <td class="px-4 py-3 text-pewter">{{ agent.properties.count }}</td>
+          <td class="px-4 py-3 text-pewter text-xs">{{ agent.created_at|date:"Y-m-d" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="px-4 py-8 text-center text-pewter">لا توجد وكلاء</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if page_obj.paginator.num_pages > 1 %}
+<div class="flex items-center justify-center gap-2 mt-6 no-print">
+  {% if page_obj.has_previous %}
+  <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" 
+     class="w-10 h-10 flex items-center justify-center border border-gold/30 text-gold hover:bg-gold hover:text-obsidian transition-all">&laquo;</a>
+  {% endif %}
+  {% for num in page_obj.paginator.page_range %}
+    {% if num == page_obj.number %}
+    <span class="w-10 h-10 flex items-center justify-center bg-gold text-obsidian font-bold">{{ num }}</span>
+    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+    <a href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" 
+       class="w-10 h-10 flex items-center justify-center border border-gold/20 text-pewter hover:border-gold hover:text-gold transition-all">{{ num }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if page_obj.has_next %}
+  <a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" 
+     class="w-10 h-10 flex items-center justify-center border border-gold/30 text-gold hover:bg-gold hover:text-obsidian transition-all">&raquo;</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,336 @@
+{% load static %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="الشركة الخليجية للعقارات - منصة عقارية رائدة في المملكة العربية السعودية. بيع وتأجير العقارات">
+    <meta name="keywords" content="عقارات, بيع عقارات, تأجير عقارات, شقق, فيلات, أراضي, السعودية">
+    <meta name="author" content="الشركة الخليجية للعقارات">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+    <title>{% block title %}الشركة الخليجية للعقارات{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/riyal.css' %}">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: '#0A0A0A',
+              charcoal: '#141414',
+              champagne: '#F2F0E4',
+              gold: '#C9A227',
+              'gold-light': '#E8D48A',
+              midnight: '#1E3D59',
+              pewter: '#9CA3AF',
+              'dark-gold': '#8B7355',
+            },
+            fontFamily: {
+              arabic: ['Tajawal', 'sans-serif'],
+            },
+            boxShadow: {
+              'gold-glow': '0 0 30px rgba(201, 162, 39, 0.3)',
+              'gold-glow-lg': '0 0 50px rgba(201, 162, 39, 0.4)',
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+      * {
+        font-family: 'Tajawal', sans-serif;
+      }
+      
+      body {
+        background-color: #0A0A0A;
+        color: #F2F0E4;
+      }
+
+      .glass-card {
+        background: rgba(20, 20, 20, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(201, 162, 39, 0.15);
+      }
+
+      .gold-gradient-text {
+        background: linear-gradient(135deg, #E8D48A 0%, #C9A227 50%, #8B7355 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .gold-border-glow {
+        border: 1px solid rgba(201, 162, 39, 0.2);
+        transition: all 0.4s ease;
+      }
+      .gold-border-glow:hover {
+        border-color: rgba(201, 162, 39, 0.6);
+        box-shadow: 0 0 40px rgba(201, 162, 39, 0.15);
+        transform: translateY(-6px);
+      }
+
+      .nav-item {
+        position: relative;
+        padding: 0.5rem 1rem;
+      }
+      .nav-item::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 0;
+        height: 2px;
+        background: #C9A227;
+        transition: width 0.3s ease;
+      }
+      .nav-item:hover::after,
+      .nav-item.active::after {
+        width: 70%;
+      }
+
+      .search-input {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(201, 162, 39, 0.2);
+        color: #F2F0E4;
+        transition: all 0.3s ease;
+      }
+      .search-input:focus {
+        outline: none;
+        border-color: #C9A227;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 20px rgba(201, 162, 39, 0.15);
+      }
+      .search-input::placeholder {
+        color: #6B7280;
+      }
+
+      select.search-input option {
+        background: #141414;
+        color: #F2F0E4;
+      }
+
+      .property-card {
+        background: rgba(20, 20, 20, 0.6);
+        border: 1px solid rgba(201, 162, 39, 0.1);
+        transition: all 0.4s ease;
+      }
+      .property-card:hover {
+        border-color: rgba(201, 162, 39, 0.5);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        transform: translateY(-10px);
+      }
+
+      .property-image {
+        transition: transform 0.6s ease;
+      }
+      .property-card:hover .property-image {
+        transform: scale(1.12);
+      }
+
+      .hero-gradient {
+        background: radial-gradient(ellipse at top, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+                    radial-gradient(ellipse at bottom, rgba(30, 61, 89, 0.15) 0%, transparent 50%);
+      }
+
+      .stat-number {
+        background: linear-gradient(135deg, #E8D48A 0%, #C9A227 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .feature-icon {
+        background: rgba(201, 162, 39, 0.1);
+        border: 1px solid rgba(201, 162, 39, 0.3);
+      }
+
+      .btn-gold {
+        background: linear-gradient(135deg, #C9A227 0%, #8B7355 100%);
+        transition: all 0.3s ease;
+      }
+      .btn-gold:hover {
+        background: linear-gradient(135deg, #E8D48A 0%, #C9A227 100%);
+        box-shadow: 0 0 40px rgba(201, 162, 39, 0.4);
+        transform: translateY(-3px);
+      }
+
+      .btn-outline-gold {
+        border: 1px solid rgba(201, 162, 39, 0.5);
+        color: #C9A227;
+        transition: all 0.3s ease;
+      }
+      .btn-outline-gold:hover {
+        background: #C9A227;
+        color: #0A0A0A;
+        box-shadow: 0 0 30px rgba(201, 162, 39, 0.3);
+        transform: translateY(-3px);
+      }
+
+      .badge-type {
+        background: rgba(201, 162, 39, 0.15);
+        border: 1px solid rgba(201, 162, 39, 0.3);
+        color: #E8D48A;
+      }
+
+      .image-overlay {
+        background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 60%);
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col bg-obsidian">
+    <!-- Navbar -->
+    <nav class="fixed top-0 right-0 left-0 z-50 glass-card">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-24">
+          <!-- Logo -->
+          <a href="{% url 'listings:home' %}" class="flex flex-col items-center group">
+            <img src="{% static 'images/logo.png' %}" alt="عقاراتي" class="h-16 w-auto">
+            <span class="text-lg font-bold gold-gradient-text">الشركة الخليجة للعقارات</span>
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center justify-center flex-1 gap-1">
+            <a class="nav-item text-champagne hover:text-gold-light transition-colors {% if request.resolver_match.url_name == 'home' %}active text-gold{% endif %}" href="{% url 'listings:home' %}">الرئيسية</a>
+            <a class="nav-item text-champagne hover:text-gold-light transition-colors {% if request.resolver_match.url_name == 'property_list' %}active text-gold{% endif %}" href="{% url 'listings:property_list' %}">العقارات</a>
+            <a class="nav-item text-champagne hover:text-gold-light transition-colors {% if request.resolver_match.url_name == 'property_owners' %}active text-gold{% endif %}" href="{% url 'listings:property_owners' %}">أصحاب العقار</a>
+            <a class="nav-item text-champagne hover:text-gold-light transition-colors {% if request.resolver_match.url_name == 'contract_request' %}active text-gold{% endif %}" href="{% url 'listings:contract_request' %}">طلب عقد</a>
+            <a class="nav-item text-champagne hover:text-gold-light transition-colors {% if request.resolver_match.url_name == 'contact' %}active text-gold{% endif %}" href="{% url 'listings:contact' %}">تواصل معنا</a>
+            <a class="nav-item text-champagne hover:text-gold-light transition-colors {% if request.resolver_match.url_name == 'about' %}active text-gold{% endif %}" href="{% url 'listings:about' %}">من نحن</a>
+            {% if user.is_authenticated %}
+              {% if user.is_staff %}
+              <a class="nav-item text-champagne hover:text-gold-light transition-colors {% if request.resolver_match.url_name == 'admin_overview' %}active text-gold{% endif %}" href="{% url 'listings:admin_overview' %}">لوحة التحكم</a>
+              {% elif user.agent_profile %}
+              <a class="nav-item text-champagne hover:text-gold-light transition-colors {% if request.resolver_match.url_name == 'agent_dashboard' %}active text-gold{% endif %}" href="{% url 'listings:agent_dashboard' %}">لوحة التحكم</a>
+              {% endif %}
+            {% endif %}
+          </div>
+
+          <!-- Auth Buttons -->
+          <div class="hidden md:flex items-center gap-2">
+            {% if user.is_authenticated %}
+              {% if user.is_staff %}
+              <a class="nav-item text-champagne hover:text-gold-light transition-colors {% if request.resolver_match.url_name == 'admin_overview' %}active text-gold{% endif %}" href="{% url 'listings:admin_overview' %}">لوحة التحكم</a>
+              {% elif user.agent_profile %}
+              <a class="nav-item text-champagne hover:text-gold-light transition-colors {% if request.resolver_match.url_name == 'agent_dashboard' %}active text-gold{% endif %}" href="{% url 'listings:agent_dashboard' %}">لوحة التحكم</a>
+              {% endif %}
+            <a href="{% url 'listings:agent_logout' %}" class="text-pewter hover:text-gold px-3">خروج</a>
+            {% else %}
+            <a href="{% url 'listings:agent_login' %}" class="btn-outline-gold px-5 py-2 text-sm">دخول</a>
+            {% endif %}
+            {% if user.is_authenticated and user.agent_profile %}
+            <a href="{% url 'listings:property_create' %}" class="btn-gold px-6 py-3 text-obsidian font-bold">
+              + أضف عقار
+            </a>
+            {% endif %}
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" class="md:hidden text-champagne p-3">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-gold/10">
+        <div class="px-4 py-6 space-y-2">
+          <a class="block py-3 px-4 text-champagne hover:text-gold hover:bg-gold/5 {% if request.resolver_match.url_name == 'home' %}text-gold bg-gold/5{% endif %}" href="{% url 'listings:home' %}">الرئيسية</a>
+          <a class="block py-3 px-4 text-champagne hover:text-gold hover:bg-gold/5 {% if request.resolver_match.url_name == 'property_list' %}text-gold bg-gold/5{% endif %}" href="{% url 'listings:property_list' %}">العقارات</a>
+          <a class="block py-3 px-4 text-champagne hover:text-gold hover:bg-gold/5 {% if request.resolver_match.url_name == 'property_owners' %}text-gold bg-gold/5{% endif %}" href="{% url 'listings:property_owners' %}">أصحاب العقار</a>
+          <a class="block py-3 px-4 text-champagne hover:text-gold hover:bg-gold/5 {% if request.resolver_match.url_name == 'contract_request' %}text-gold bg-gold/5{% endif %}" href="{% url 'listings:contract_request' %}">طلب عقد</a>
+          <a class="block py-3 px-4 text-champagne hover:text-gold hover:bg-gold/5 {% if request.resolver_match.url_name == 'contact' %}text-gold bg-gold/5{% endif %}" href="{% url 'listings:contact' %}">تواصل معنا</a>
+          <a class="block py-3 px-4 text-champagne hover:text-gold hover:bg-gold/5 {% if request.resolver_match.url_name == 'about' %}text-gold bg-gold/5{% endif %}" href="{% url 'listings:about' %}">من نحن</a>
+          {% if user.is_authenticated %}
+            {% if user.is_staff %}
+            <a class="block py-3 px-4 text-champagne hover:text-gold hover:bg-gold/5" href="{% url 'listings:admin_overview' %}">لوحة التحكم</a>
+            {% elif user.agent_profile %}
+            <a class="block py-3 px-4 text-champagne hover:text-gold hover:bg-gold/5" href="{% url 'listings:agent_dashboard' %}">لوحة التحكم</a>
+            {% endif %}
+          <a class="block py-3 px-4 text-champagne hover:text-gold hover:bg-gold/5" href="{% url 'listings:agent_logout' %}">خروج</a>
+          {% else %}
+          <a href="{% url 'listings:agent_login' %}" class="btn-outline-gold block text-center px-5 py-3 text-gold font-bold mt-4">دخول</a>
+          {% endif %}
+          {% if user.is_authenticated and user.agent_profile %}
+          <a href="{% url 'listings:property_create' %}" class="btn-gold block text-center px-5 py-3 text-obsidian font-bold mt-4">
+            + أضف عقار
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-24 {% block main_class %}{% endblock %}">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gold/10 mt-24 bg-charcoal/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+          <!-- Logo & About -->
+          <div class="flex items-center gap-6">
+            <img src="{% static 'images/logo.png' %}" alt="عقاراتي" class="h-12 w-auto">
+            <div>
+              <span class="text-lg font-bold gold-gradient-text block">الشركة الخليجية للعقارات</span>
+              <p class="text-pewter text-sm">منصة عقارية رائدة بخبرة واسعة في السوق العقاري</p>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-pewter">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <span>الرياض</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              <span>+966 55 123 4567</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <span>info@aqaraty.com</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+              <span>السبت - الخميس: 9ص - 6م</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gold/10 mt-8 pt-6">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-pewter text-sm">&copy; {{ now|date:"Y" }} الشركة الخليجية للعقارات. جميع الحقوق محفوظة</p>
+            <div class="flex items-center gap-6">
+              <a href="{% url 'listings:privacy_policy' %}" class="text-pewter hover:text-gold text-sm transition-colors">سياسة الخصوصية</a>
+              <a href="{% url 'listings:terms_and_conditions' %}" class="text-pewter hover:text-gold text-sm transition-colors">الشروط والأحكام</a>
+              <a href="{% url 'listings:property_owners' %}" class="text-pewter hover:text-gold text-sm transition-colors">أصحاب العقار</a>
+              <a href="{% url 'listings:about' %}" class="text-pewter hover:text-gold text-sm transition-colors">من نحن</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    </script>
+  </body>
+</html>

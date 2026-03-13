@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}أصحاب العقار{% endblock %}
+
+{% block content %}
+<section class="py-20 hero-gradient">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h1 class="text-4xl font-bold text-champagne mb-6">أصحاب العقار</h1>
+    <p class="text-pewter text-lg mb-12">نقدم خدمات متخصصة لأصحاب العقارات لتسهيل بيع وتأجير عقاراتكم</p>
+    
+    <!-- Sell/Rent/Invest Section -->
+    <div class="glass-card p-8 mb-12 gold-border-glow">
+      <h2 class="text-2xl font-bold text-champagne mb-4">عندك عقار وتريد بيعه ؟ أو تأجيره ؟ أو استثماره ؟</h2>
+      <p class="text-pewter text-lg mb-6">كل ما عليك هو التسجيل في موقعنا كـ مستخدم وإضافة عقارك وخل الباقي علينا .</p>
+      <a href="{% url 'listings:agent_signup' %}" class="btn-gold px-8 py-3 text-obsidian font-bold">
+        أضف عقارك الآن
+      </a>
+    </div>
+    
+    <!-- Property Management Section -->
+    <div class="glass-card p-8 mb-12 gold-border-glow">
+      <h2 class="text-2xl font-bold text-champagne mb-4">إدارة أملاك</h2>
+      <p class="text-pewter mb-6">اذا كنت صاحب عقار وتريد توكيلنا بتنفيذ جميع إلتزامات عقارك من توثيق عقود إيجار السكنيه كانت او التجارية أو تحصيل إيجارات وتوثيق العدادات بإسم المستأجر</p>
+      <p class="text-pewter mb-6">سوف نخصص لعقارك ملف خاص فيه جميع بيانات العقار وتخصيص موظف خاص لعمل الاجراءات</p>
+      <p class="text-gold font-bold mb-6">كل ما عليك هو التواصل معنا عبر الواتس آب</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="{% url 'listings:contact' %}" class="btn-gold px-8 py-3 text-obsidian font-bold">
+          تواصل معنا
+        </a>
+        <a href="https://wa.me/966551234567" target="_blank" class="btn-outline-gold px-8 py-3">
+          واتساب
+        </a>
+      </div>
+    </div>
+    
+    <!-- Services Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <div class="glass-card p-8 gold-border-glow">
+        <div class="w-16 h-16 bg-gold/10 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3L2 12h3v9h14v-9h3L12 3z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-champagne mb-3">تسويق العقار</h3>
+        <p class="text-pewter">نعرض عقارك لأكبر قاعدة من العملاء المهتمين</p>
+      </div>
+      
+      <div class="glass-card p-8 gold-border-glow">
+        <div class="w-16 h-16 bg-gold/10 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-champagne mb-3">تقييم مجاني</h3>
+        <p class="text-pewter">نقدم لك تقديراً دقيقاً لقيمة عقارك في السوق</p>
+      </div>
+      
+      <div class="glass-card p-8 gold-border-glow">
+        <div class="w-16 h-16 bg-gold/10 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-champagne mb-3">إدارة كاملة</h3>
+        <p class="text-pewter">نتولى كل تفاصيل البيع أو التأجير بدلاً منك</p>
+      </div>
+    </div>
+    
+    <div>
+      <a href="{% url 'listings:contract_request' %}" class="btn-gold px-8 py-4 text-obsidian font-bold text-lg">
+        اطلب خدمة الآن
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

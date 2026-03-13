@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}سياسة الخصوصية - الشركة الخليجية للعقارات{% endblock %}
+
+{% block content %}
+<section class="py-20 hero-gradient">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="glass-card p-8 md:p-12 gold-border-glow">
+      <h1 class="text-3xl md:text-4xl font-bold text-champagne mb-8 text-center">سياسة الخصوصية</h1>
+    
+    <div class="space-y-8 text-champagne/90 leading-relaxed">
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">مقدمة</h2>
+        <p>نحن في الشركة الخليجية للعقارات نقدر خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح هذه السياسة كيفية جمع واستخدام وحماية معلوماتك.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">المعلومات التي نجمعها</h2>
+        <ul class="list-disc list-inside space-y-2">
+          <li>معلومات الاتصال مثل الاسم والبريد الإلكتروني ورقم الهاتف</li>
+          <li>معلومات العقارات المطلوبة والاستفسارات</li>
+          <li>بيانات التصفح والتقنية</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">كيفية استخدام المعلومات</h2>
+        <ul class="list-disc list-inside space-y-2">
+          <li>تقديم خدماتنا والاستجابة لاستفساراتك</li>
+          <li>تحسين تجربة المستخدم</li>
+          <li>إرسال معلومات عن العروض الجديدة</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">حماية البيانات</h2>
+        <p>نستخدم تقنيات أمان متقدمة لحماية بياناتك، ولا نشارك معلوماتك مع أطراف خارجية دون موافقتك.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">حقوقك</h2>
+        <p>لديك الحق في الوصول إلى بياناتك الشخصية وتعديلها أو حذفها. تواصل معنا لممارسة هذه الحقوق.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">التواصل</h2>
+        <p>للأسئلة أو الاستفسارات حول سياسة الخصوصية، تواصل معنا على: info@aqaraty.com</p>
+      </section>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-gold/10 text-center">
+      <a href="{% url 'listings:home' %}" class="btn-gold px-8 py-3 text-obsidian font-bold inline-block">
+        العودة للرئيسية
+      </a>
+    </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

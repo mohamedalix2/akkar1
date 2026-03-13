@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}الشروط والأحكام - الشركة الخليجية للعقارات{% endblock %}
+
+{% block content %}
+<section class="py-20 hero-gradient">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="glass-card p-8 md:p-12 gold-border-glow">
+      <h1 class="text-3xl md:text-4xl font-bold text-champagne mb-8 text-center">الشروط والأحكام</h1>
+    
+    <div class="space-y-8 text-champagne/90 leading-relaxed">
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">مقدمة</h2>
+        <p>باستخدامك لموقع الشركة الخليجية للعقارات، فأنت توافق على الالتزام بهذه الشروط والأحكام. يرجىقراءها بعناية.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">استخدام الموقع</h2>
+        <ul class="list-disc list-inside space-y-2">
+          <li>يحق لك استخدام الموقع لأغراض مشروعة فقط</li>
+          <li>يجب عدم استخدام الموقع بطريقة تؤثر على تجربة الآخرين</li>
+          <li>يُمنع نسخ أو تعديل محتوى الموقع دون إذن</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">حسابات المستخدمين</h2>
+        <ul class="list-disc list-inside space-y-2">
+          <li>تحمل مسؤولية سرية معلومات حسابك</li>
+          <li>يجب أن تكون المعلومات المقدمة دقيقة وكاملة</li>
+          <li>نحتفظ بحق تعليق أو إنهاء الحسابات المخالفة</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">العقارات والمعلومات</h2>
+        <p>نبذل جهدنا لضمان دقة المعلومات المعروضة، لكننا لا نضمن اكتمالها أو خلوها من الأخطاء. المعلومات قابلة للتغيير دون إشعار مسبق.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">الملكية الفكرية</h2>
+        <p>جميع محتويات الموقع بما فيها النصوص والصور والشعارات محمية بحقوق الملكية الفكرية.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">إخلاء المسؤولية</h2>
+        <p>الموقع مُقدم "كما هو" دون أي ضمانات. لا نتحمل مسؤولية أي أضرار ناتجة عن استخدام الموقع.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">تعديل الشروط</h2>
+        <p>نحتفظ بحق تعديل هذه الشروط في أي وقت. استمرارك في استخدام الموقع يعني قبولك للشروط المعدلة.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-gold mb-4">القانون الحاكم</h2>
+        <p>تخضع هذه الشروط لقوانين المملكة العربية السعودية.</p>
+      </section>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-gold/10 text-center">
+      <a href="{% url 'listings:home' %}" class="btn-gold px-8 py-3 text-obsidian font-bold inline-block">
+        العودة للرئيسية
+      </a>
+    </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

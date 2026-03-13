@@ -1,0 +1,103 @@
+{% extends "listings/admin_base.html" %}
+
+{% block page_title %}إدارة العقارات{% endblock %}
+
+{% block header_actions %}
+<a href="{% url 'listings:property_create' %}" class="btn-gold px-4 py-2 text-sm flex items-center gap-2 no-print">
+  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+  إضافة عقار
+</a>
+{% endblock %}
+
+{% block dashboard_content %}
+<!-- Filters -->
+<div class="glass-card p-4 mb-6 no-print">
+  <form method="get" class="flex flex-wrap gap-3 items-end">
+    <div class="flex-1 min-w-[200px]">
+      <input type="text" name="q" value="{{ request.GET.q|default:'' }}" 
+             placeholder="البحث بالعنوان أو المدينة..." class="search-input w-full px-4 py-2 text-sm">
+    </div>
+    <select name="status" class="search-input px-4 py-2 text-sm min-w-[150px]">
+      <option value="">كل الحالات</option>
+      <option value="published" {% if request.GET.status == 'published' %}selected{% endif %}>منشور</option>
+      <option value="draft" {% if request.GET.status == 'draft' %}selected{% endif %}>مسودة</option>
+    </select>
+    <button type="submit" class="btn-gold px-4 py-2 text-sm">بحث</button>
+    <a href="{% url 'listings:admin_properties' %}" class="text-gold text-sm hover:underline px-2">مسح</a>
+  </form>
+</div>
+
+<!-- Properties Table -->
+<div class="glass-card overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-gold/10">
+        <tr>
+          <th class="text-right text-gold-light px-4 py-3">العنوان</th>
+          <th class="text-right text-gold-light px-4 py-3">النوع</th>
+          <th class="text-right text-gold-light px-4 py-3">المدينة</th>
+          <th class="text-right text-gold-light px-4 py-3">السعر</th>
+          <th class="text-right text-gold-light px-4 py-3">الحالة</th>
+          <th class="text-right text-gold-light px-4 py-3 no-print">إجراءات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for prop in page_obj %}
+        <tr class="border-b border-gold/10 hover:bg-gold/5">
+          <td class="px-4 py-3">
+            <div class="text-champagne font-medium">{{ prop.title }}</div>
+            <div class="text-pewter text-xs flex items-center gap-2">
+              <span class="flex items-center gap-1"><svg class="w-3 h-3 text-gold/70" fill="currentColor" viewBox="0 0 24 24"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg> {{ prop.bedrooms }}</span>
+              <span class="flex items-center gap-1"><svg class="w-3 h-3 text-gold/70" fill="currentColor" viewBox="0 0 24 24"><path d="M9 9c0-1.1.9-2 2-2s2 .9 2 2c0 1.1-.9 2-2 2s-2-.9-2-2zm4 7.5V20h-2v-3.5c0-.28-.22-.5-.5-.5H15v-2h2V9H7V7h2V5H5v2h2v2H5c-.28 0-.5.22-.5.5v3.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5z"/></svg> {{ prop.bathrooms }}</span>
+              <span class="flex items-center gap-1"><svg class="w-3 h-3 text-gold/70" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/></svg> {{ prop.area }} م²</span>
+            </div>
+          </td>
+          <td class="px-4 py-3 text-pewter">{{ prop.get_property_type_display }}</td>
+          <td class="px-4 py-3 text-pewter">{{ prop.city }}</td>
+          <td class="px-4 py-3 text-gold font-bold">{{ prop.price }} ر.س</td>
+          <td class="px-4 py-3">
+            {% if prop.is_published %}<span class="text-green-400 text-xs">منشور</span>{% else %}<span class="text-pewter text-xs">مسودة</span>{% endif %}
+          </td>
+          <td class="px-4 py-3 no-print">
+            <div class="flex items-center gap-2">
+              <a href="{{ prop.get_absolute_url }}" class="text-gold hover:text-gold-light text-xs">عرض</a>
+              <span class="text-gold/30">|</span>
+              <a href="{% url 'listings:property_update' prop.pk %}" class="text-blue-400 hover:text-blue-300 text-xs">تعديل</a>
+              <span class="text-gold/30">|</span>
+              <form method="post" action="{% url 'listings:property_delete' prop.pk %}" class="inline" onsubmit="return confirm('هل أنت متأكد من الحذف؟')">
+                {% csrf_token %}
+                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">حذف</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="px-4 py-8 text-center text-pewter">لا توجد عقارات</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if page_obj.paginator.num_pages > 1 %}
+<div class="flex items-center justify-center gap-2 mt-6 no-print">
+  {% if page_obj.has_previous %}
+  <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" 
+     class="w-10 h-10 flex items-center justify-center border border-gold/30 text-gold hover:bg-gold hover:text-obsidian transition-all">&laquo;</a>
+  {% endif %}
+  {% for num in page_obj.paginator.page_range %}
+    {% if num == page_obj.number %}
+    <span class="w-10 h-10 flex items-center justify-center bg-gold text-obsidian font-bold">{{ num }}</span>
+    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+    <a href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" 
+       class="w-10 h-10 flex items-center justify-center border border-gold/20 text-pewter hover:border-gold hover:text-gold transition-all">{{ num }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if page_obj.has_next %}
+  <a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" 
+     class="w-10 h-10 flex items-center justify-center border border-gold/30 text-gold hover:bg-gold hover:text-obsidian transition-all">&raquo;</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}
